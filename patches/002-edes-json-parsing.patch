@@ -1,0 +1,16 @@
+--- a/datasets/eu/edes/crawler.py
++++ b/datasets/eu/edes/crawler.py
+@@ -20,7 +20,11 @@ def crawl(context: Context):
+     res = context.http.get(url)
+
+     # Parse JSON (skip first line which is a comment)
+-    data = json.loads(res.text.split("\n", 1)[1])
++    lines = res.text.split("\n", 1)
++    if len(lines) < 2:
++        raise ValueError(
++            f"Unexpected response format: expected at least 2 lines, got {len(lines)}"
++        )
++    data = json.loads(lines[1])
+
+     for entry in data.get("data", []):
+         crawl_entity(context, entry)

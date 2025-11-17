@@ -1,0 +1,11 @@
+--- a/zavod/zavod/context.py
++++ b/zavod/zavod/context.py
+@@ -551,7 +551,7 @@ class Context:
+         """Emit an entity to the sink."""
+
+         if not entity.id:
+-            raise ValueError("Entity has no ID: %r", entity)
++            raise ValueError(f"Entity has no ID: {entity!r}")
+
+         # Validate entity before emitting
+         self.sink.emit(entity)

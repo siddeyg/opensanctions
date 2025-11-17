@@ -1,0 +1,30 @@
+--- a/zavod/zavod/parse/numbers.py
++++ b/zavod/zavod/parse/numbers.py
+@@ -10,12 +10,12 @@ from typing import Optional
+
+
+ def parse_float(
+     text: str,
+-    float: Optional[str] = None,
++    decimal_separator: Optional[str] = None,
+ ) -> Optional[str]:
+     """
+     Parse a float value from text, handling various decimal separators.
+
+     Args:
+         text: The text to parse
+-        float: Decimal separator to use (default: auto-detect)
++        decimal_separator: Decimal separator to use (default: auto-detect)
+
+     Returns:
+@@ -25,8 +25,8 @@ def parse_float(
+     if not text:
+         return None
+
+-    if float is not None:
+-        text = text.replace(float, ".")
++    if decimal_separator is not None:
++        text = text.replace(decimal_separator, ".")
+
+     try:
+         return str(float(text.strip()))
